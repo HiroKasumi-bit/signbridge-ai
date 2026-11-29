@@ -21,7 +21,7 @@ const B = Float32Array.from({ length: D }, (_, i) => Math.cos(i * 1.7))
 
 function taught(store = memStore()) {
   const c = createCustom(model, 'vsl', store)
-  for (let k = 0; k < 5; k++) { c.add('xin_chào', around(A)); c.add('cảm_ơn', around(B)) }
+  for (let k = 0; k < 8; k++) { c.add('xin_chào', around(A)); c.add('cảm_ơn', around(B)) } // app ghi 8 mẫu mỗi từ
   return c
 }
 
@@ -51,7 +51,7 @@ test('a_word_needs_a_few_samples_before_it_counts', () => {
 test('samples_are_kept_per_sign_language_and_survive_reload', () => {
   const store = memStore()
   taught(store)
-  assert.equal(createCustom(model, 'vsl', store).count('xin_chào'), 5)
+  assert.equal(createCustom(model, 'vsl', store).count('xin_chào'), 8)
   assert.equal(createCustom(model, 'asl', store).count('xin_chào'), 0)
 })
 

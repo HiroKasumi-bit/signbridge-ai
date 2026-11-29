@@ -87,6 +87,8 @@ h1 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6
 .cam-off a { color: var(--sun); font-weight: 600; text-underline-offset: 3px }
 .cam-off .btn.primary { background: var(--sun); color: var(--navy) }
 .cam-off .btn.primary:hover { background: #FFD25E }
+.cam-flip { position: absolute; z-index: 4; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(24, 38, 90, .62); color: #fff }
+.cam-flip:hover { background: rgba(24, 38, 90, .82) }
 .cam-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(24, 38, 90, .72); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 99px; white-space: nowrap }
 .live { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow) }
 .live span:first-child { font-size: 20px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }

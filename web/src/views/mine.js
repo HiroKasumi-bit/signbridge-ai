@@ -4,7 +4,7 @@
 //   - Dùng: làm ký hiệu -> câu hiện lên và được đọc to.
 // Đang phát triển: ký hiệu riêng chỉ được nhận trong tab này. Mẫu lưu trong máy, tách khỏi các từ
 // đã dạy ở Trò chuyện, dùng chung cho VSL và ASL (mẫu là số đo cử chỉ, không phụ thuộc ngôn ngữ).
-import { camError, drawHands, everyFrame, openCamera } from '../camera.js'
+import { camError, drawHands, everyFrame, flipButton, openCamera } from '../camera.js'
 import { createCustom, MIN_SAMPLES } from '../custom.js'
 import { flash } from '../effects.js'
 import { sequenceVector } from '../features.js'
@@ -107,6 +107,7 @@ export function initMine(getEngine) {
       const [engine] = await Promise.all([getEngine(), openCamera(video, cam)])
       $('mCamOff').hidden = true
       $('mLive').hidden = false
+      flipButton($('mCamFlip'), video, cam)
       run(engine)
     } catch (e) {
       console.error('[SignBridge AI] không khởi động được:', e)

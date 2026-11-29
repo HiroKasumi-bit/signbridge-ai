@@ -43,12 +43,12 @@ Muốn xem nhanh một khung tĩnh thì chạy `-- still`.
 AI chính chưa học ba từ này. Trước đây người dùng tự dạy bằng bảng "Dạy từ mới" trên trang Trò chuyện (8 mẫu mỗi từ, riêng cho VSL và ASL). Bảng đó đã được bỏ khỏi giao diện, nhưng **mẫu đã dạy vẫn lưu trong trình duyệt** (khoá `signbridge.custom.v1`) và trang Trò chuyện **vẫn nhận** các từ đó. Xoá dữ liệu trình duyệt hoặc đổi máy thì mất mẫu.
 
 Cách nhận (`src/custom.js`): so cử động mới với các mẫu trong "không gian ký hiệu" của AI (điểm thô AI cho từng từ). Nhận là từ tự dạy khi:
-- cử động gần ít nhất 2 mẫu của từ đó, trong ngưỡng riêng của từ (trung vị khoảng cách giữa các mẫu × 1,3);
+- cử động gần ít nhất 2 mẫu của từ đó, trong ngưỡng riêng của từ (trung vị khoảng cách giữa các mẫu × 1,0);
 - gần từ này hơn hẳn từ tự dạy kế bên;
 - AI chính không chắc chắn (≥ 60%) đó là một từ khác nó đã biết.
 
 Đã đo trên dữ liệu thật:
-- **ASL** (8 người, mỗi người tự dạy hello, bye, thankyou bằng 8 mẫu của chính mình): nhận đúng 90% số lần làm lại. Khoảng 16% ký hiệu khác của cùng người đó bị nhận nhầm thành một trong ba từ.
+- **ASL** (8 người, mỗi người tự dạy hello, bye, thankyou bằng 8 mẫu của chính mình): nhận đúng 83% số lần làm lại; khoảng 7,5% ký hiệu khác của cùng người đó bị nhận nhầm thành một trong ba từ. (Bản đầu dùng ngưỡng × 1,3: nhận 90% nhưng nhầm 16%, giơ tay bừa cũng ra từ, nên đã siết lại.)
 - **VSL, chạy thật trong trình duyệt bằng camera giả:** dạy "xin chào" bằng 8 lần làm của một người. Những lần làm khác của chính người đó được nhận 4/6 lần ở lượt chạy đầu, 6/6 ở lượt sau. Các từ khác trong video thử (điện thoại, khẩu trang) vẫn ra đúng.
 
 Nghĩa là: hợp nhất với **chính người đã dạy**, cùng chỗ ngồi và ánh sáng. Người khác làm thì có thể không nhận.

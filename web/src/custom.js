@@ -14,7 +14,7 @@ export { CUSTOM_WORDS, customName } from './signs.js'
 
 export const MIN_SAMPLES = 3 // dưới số mẫu này thì từ chưa được dùng
 const KEY = 'signbridge.custom.v1'
-const LOOSEN = 1.3 // dò trên ASL thật và VSL thật, ưu tiên nhận ra ký hiệu của người dạy (xem web/README.md)
+const LOOSEN = 1.0 // dò trên ASL thật: 1,0 nhận đúng 83%, nhầm 7,5%; 1,3 nhận 90% nhưng nhầm 16% (giơ tay bừa cũng ra từ) — xem web/README.md
 const MARGIN = 0.85
 const VETO = 0.6
 const NEEDED = 2 // phải nằm trong ngưỡng của ít nhất bấy nhiêu mẫu (1 mẫu thì dễ khớp tình cờ)

@@ -1,7 +1,7 @@
 // Trang trò chuyện hai chiều.
 // Người Điếc: ký hiệu trước camera -> từ hiện ra -> ghép câu -> "Gửi và đọc to".
 // Người nghe: bấm micro, nói -> chữ hiện ra trong khung trò chuyện.
-import { camError, drawHands, everyFrame, openCamera } from '../camera.js'
+import { camError, drawHands, everyFrame, flipButton, openCamera } from '../camera.js'
 import { createCustom } from '../custom.js'
 import { flash, flyWord, micMeter, pop, writeWords } from '../effects.js'
 import { t } from '../i18n.js'
@@ -94,6 +94,7 @@ export function initChat(getEngine) {
       const [engine] = await Promise.all([getEngine(), openCamera(video, cam, demo)])
       $('camOff').hidden = true
       $('live').hidden = false
+      if (!demo) flipButton($('camFlip'), video, cam)
       run(engine)
     } catch (err) {
       console.error('[SignBridge AI] không khởi động được:', err)
